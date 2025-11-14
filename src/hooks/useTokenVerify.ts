@@ -52,7 +52,17 @@ export function userTokenVerifier() {
     }
   }
 
+  const validateEncodedEmail = (created_at: string) => {
+    const currentTime = Date.now() / 1000;
+    const d = new Date(created_at);
+    if (d.getTime() <= currentTime) {
+      return { validated: false, reason: 'Expired link' };
+    }
+    return { validated: true };
+  }
+
   return {
     validateToken,
+    validateEncodedEmail,
   }
 }

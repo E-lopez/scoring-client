@@ -16,7 +16,7 @@ const content = {
   ]
 }
 
-const getToken = async () => await TokenService.fetchToken();
+const getToken = async () => {};
 
 const SurveyGuide = () => {
   const [status, setStatus] = useState('idle');
@@ -24,34 +24,34 @@ const SurveyGuide = () => {
   const dispatch = useTokenDispatch();
   const { validateToken } = userTokenVerifier();
 
-  const handleToken = () => {
-    setStatus('loading');
-    getToken()
-    .then((newToken) => {
-      dispatch({
-        type: 'SAVE_TOKEN',
-        tokenData: { ...newToken },
-      });
-      setStatus('idle');
-    })
-    .catch((error) => {
-      console.error('Error fetching token:', error);
-      setStatus('error');
-    });
-  };
+  // const handleToken = () => {
+  //   setStatus('loading');
+  //   getToken()
+  //   .then((newToken) => {
+  //     dispatch({
+  //       type: 'SAVE_TOKEN',
+  //       tokenData: { ...newToken },
+  //     });
+  //     setStatus('idle');
+  //   })
+  //   .catch((error) => {
+  //     console.error('Error fetching token:', error);
+  //     setStatus('error');
+  //   });
+  // };
 
-  useEffect(() => {
-    const { tokenData } = token;
-    if (!tokenData?.access_token) {
-      handleToken();
-      return;
-    }
+  // useEffect(() => {
+  //   const { tokenData } = token;
+  //   if (!tokenData?.access_token) {
+  //     handleToken();
+  //     return;
+  //   }
     
-    const isTokenValid = validateToken(tokenData.access_token);    
-    if (!isTokenValid && status !== 'loading') {
-      handleToken();
-    }
-  }, [token]);
+  //   const isTokenValid = validateToken(tokenData.access_token);    
+  //   if (!isTokenValid && status !== 'loading') {
+  //     handleToken();
+  //   }
+  // }, [token]);
 
   if(status === 'error') return <div className='survey'><h1>Error, error!</h1></div>;
   return(

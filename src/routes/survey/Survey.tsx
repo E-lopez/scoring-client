@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
-import { useSurvey, useSurveyDispatch } from '@/stores/survey/SurveyStore';
+import { useSurveyDispatch } from '@/stores/survey/SurveyStore';
 import Sections from './components/sections/sections';
 import { SurveyService } from '@/services/surveyService/surveyService';
 import LoadingIndicator from '@/components/loaderComponent/LoaderComponent';
-import useScrollToTop from '@/hooks/domEvents/useScrollToTop';
-import { useToken, useTokenDispatch } from '@/stores/tokens/TokenStore';
+import { useTokenDispatch } from '@/stores/tokens/TokenStore';
 import ErrorComponent from '@/components/ErrorComponent/ErrorComponent';
 import { userTokenVerifier } from '@/hooks/useTokenVerify';
 
@@ -13,8 +12,6 @@ const getModels = async (access_token: string) => await SurveyService.fetchSurve
 const Survey = () => {
   const [status, setStatus] = useState<'loading'|'idle'|'error'>('loading');
   const [errorMessage, setErrorMessage] = useState<string | undefined>(undefined);
-  const token: any = useToken();
-  const survey: any = useSurvey();
   const dispatch = useSurveyDispatch();
   const tokenDispatch = useTokenDispatch();
   const { validateToken } = userTokenVerifier();
@@ -57,7 +54,7 @@ const Survey = () => {
       if (!validationResult.validated) {
         setStatus('error');
         setErrorMessage(validationResult.reason || 'Invalid token');
-        return;
+        throw new Error('Invalid token');
       }
       tokenDispatch({
         type: 'SAVE_TOKEN',
@@ -84,24 +81,6 @@ const Survey = () => {
     });
   };
     
-  // useEffect(() => {
-  //   if(Object.keys(survey.answers).length) {
-  //     return setStatus('idle');
-  //   };
-  //   const { tokenData } = token;
-  //   console.log("TOKEN DATA, tokenData", tokenData);
-  //   getModels(tokenData.access_token)
-  //   .then(({ data }) => {
-  //     console.log("DATA, data", data);
-  //     initializeModel(data);
-  //     setStatus('idle');
-  //   })
-  //   .catch((_e: Error) => {
-  //     setStatus('error');
-  //   })
-  //   useScrollToTop();
-  // }, [token]);
-
   useEffect(() => {
     window.scrollTo(0, 0);
     setStatus('loading');

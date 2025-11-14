@@ -4,10 +4,11 @@ import { useEffect, useState } from "react";
 import { SurveyService } from "@/services/surveyService/surveyService";
 import LoadingIndicator from "@/components/loaderComponent/LoaderComponent";
 import sortAgreements from "@/utils/sortAgreements";
-import { useToken } from "@/stores/tokens/TokenStore";
+import { useToken, useTokenDispatch } from "@/stores/tokens/TokenStore";
 import FormFactory from "@/components/formComponent/formFactory";
 import ErrorComponent from "@/components/ErrorComponent/ErrorComponent";
 import { useNavigate } from "react-router";
+import { userTokenVerifier } from "@/hooks/useTokenVerify";
 
 
 const getDocuments = async (access_token: string) => await SurveyService.fetchAgreements({version: '0.0.1', access_token});
@@ -35,6 +36,7 @@ const model = {
 
 const Consent = () => {
   const [status, setStatus] = useState<'loading'|'idle'|'error'>('loading');
+  const [errorMessage, setErrorMessage] = useState<string | undefined>(undefined);
   const [content, setContent] = useState<ContentType>({
     summary: {},
     agreement: {},
@@ -44,6 +46,8 @@ const Consent = () => {
   const modalDispatch = useModalDispatch();
   const token: any = useToken();
   const navigate = useNavigate();
+  const tokenDispatch = useTokenDispatch();
+  const { validateToken } = userTokenVerifier();
 
   const showTermsConditions = () => {
     modalDispatch({
@@ -67,12 +71,46 @@ const Consent = () => {
       setStatus('idle');
       navigate('/survey');
     }, 1000);
-  }
+  };
 
-  useEffect(() => {
-    const { tokenData } = token;
-    window.scrollTo(0, 0);
-    getDocuments(tokenData.access_token)
+  const getToken = () => {
+    const url = new URL(window.location.href);
+    const token = url.searchParams.get('token');
+    if (token) {
+      return Promise.resolve({
+        tokenData: {
+          access_token: token,
+        },
+      });
+    }
+    return Promise.reject(new Error('No token found'));
+  };
+
+  const handleToken = () => {
+    setStatus('loading');
+    getToken()
+    .then((newToken) => {
+      const validationResult = validateToken(newToken.tokenData.access_token);
+      console.log('Is token valid?', validationResult.validated);
+      if (!validationResult.validated) {
+        setStatus('error');
+        setErrorMessage(validationResult.reason || 'Invalid token');
+        throw new Error('Invalid token');
+      }
+      tokenDispatch({
+        type: 'SAVE_TOKEN',
+        data: { ...newToken },
+      });
+      return newToken.tokenData.access_token;
+    })
+    .then((access_token) => {
+      if (!access_token) {
+        setStatus('error');
+        setErrorMessage('No token found');
+        return;
+      }
+      return getDocuments(access_token);
+    })
     .then(({ data }) => {
       return sortAgreements(data);
     })
@@ -80,13 +118,21 @@ const Consent = () => {
       setContent(prevState => ({...prevState, ...data}));
       setStatus('idle');
     })
-    .catch((e: Error) => {
+    .catch((error) => {
+      console.error('Error fetching token:', error);
       setStatus('error');
-    })
-  }, [token]);
+      setErrorMessage(error.message || 'Error fetching token');
+    });
+  };
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    setStatus('loading');
+    handleToken();
+  }, []);
 
   if(status === 'loading') return <LoadingIndicator />;
-  if(status === 'error') return <ErrorComponent />;
+  if(status === 'error') return <ErrorComponent main={errorMessage} />;
   return(
     <div className="survey survey--orange">
       <div className="survey__consent-content u-mt-20">

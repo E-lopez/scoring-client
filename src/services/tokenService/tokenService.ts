@@ -8,8 +8,9 @@ class TokenFacade {
     this.connector = new connector();
   }
 
-  fetchToken() {
-    return this.connector.fetchToken();
+  sendVerificationEmail(payload: { email: string }) {
+    console.log('TokenFacade: sendVerificationEmail called with payload:', payload);
+    return this.connector.sendVerificationEmail(payload);
   }
 
 }

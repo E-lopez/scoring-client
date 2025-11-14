@@ -38,7 +38,14 @@
     }
 }
 
-@media screen and (1440px < width) {
+@media screen and (width >= 1024px) {
+    .base-layout {
+        height: inherit;
+
+    }
+}
+
+@media screen and (width >= 1440px) {
     .base-layout {
         padding-top: 15%;
         width: 100%;

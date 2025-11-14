@@ -1,19 +1,21 @@
 
 
 export default class SurveyApiConnector {
-  static readonly lambda_url: string = import.meta.env.VITE_TOKEN_LAMBDA_URL;
-  static readonly baseUrl: string = this.lambda_url + 'token';
+  static readonly lambda_url: string = import.meta.env.VITE_TOKEN_ISSUER_URL;
+  static readonly baseUrl: string = this.lambda_url + 'verification_email';
 
   get currentBaseUrl() {
     return SurveyApiConnector.baseUrl;
   }
 
-  async fetchToken() {
+  async sendVerificationEmail(payload: { email: string }) {
     try {
+      console.log('Sending verification email to:', payload.email, SurveyApiConnector.baseUrl);
       const response = await fetch(`${this.currentBaseUrl}`, {
         headers: {'Content-Type': 'application/json'},
         mode: 'cors',
         method: 'POST',
+        body: JSON.stringify(payload),
       });
       if (!response.ok) {
         throw response;
