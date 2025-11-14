@@ -93,8 +93,6 @@
 }
 
 // Media Queries
-@media screen and (425px < width <= 768px){}
-
 @media screen and (768px < width <= 1024px) {
   .main-bar {
     background-color: unset;
@@ -113,7 +111,7 @@
   }
 }
 
-@media screen and (1024px < width) {
+@media screen and (width > 1024px) {
   .main-bar {
      &__container {
       & div:nth-child(1) {
@@ -128,8 +126,9 @@
   }
 }
 
-@media screen and (width > 1440px) {
+@media screen and (width >= 1440px) {
   .main-bar{
+    background-color: unset;
     max-width: unset;
     height: 10rem;
   }
