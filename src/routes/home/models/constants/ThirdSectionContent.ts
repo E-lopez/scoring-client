@@ -11,7 +11,7 @@ export const cardsContent = [
   },
   {
     key: 'a3',
-    content: 'Somos una opción segura. No caigas en malas manos.',
+    content: 'Somos una opción segura. ¡No caigas en malas manos ni préstamos tramposos!',
     icon: 'bi-person-raised-hand',
   },
 ]

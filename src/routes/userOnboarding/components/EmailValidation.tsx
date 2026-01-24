@@ -5,19 +5,19 @@ import { useEffect, useState } from "react";
 
 const EmailValidation = () => {
   const [resendStatus, setResendStatus] = useState<'idle'|'sending'|'sent'>('idle');
-  const [count, setCounter] = useState(180);
+  const [count, setCount] = useState(180);
 
   const counter = () => {
     if (count > 0) {
-      setTimeout(() => setCounter(count - 1), 1000);
+      setTimeout(() => setCount(count - 1), 1000);
     } else {
       setResendStatus('sent');
-      setCounter(180);
+      setCount(180);
     }
   };
 
   const sendEmail = () => {
-    const queryString = window.location.search;
+    const queryString = globalThis.location.search;
     const urlParams = new URLSearchParams(queryString);
     const email = atob(urlParams.get('data') || '');
     setResendStatus('sending');

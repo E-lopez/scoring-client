@@ -52,7 +52,7 @@ const SecondSection = () => {
           <img src={secondaryBackground} alt="people trust" />
         </div>
         <div className="second-section__title">
-          <h1 className="paragraph paragraph--lg u-center-text">Todo lo que un crédito <br/>debería ser</h1>
+          <h1 className="paragraph paragraph--lg u-center-text">Te ayudamos<br/>con lo que necesitas</h1>
         </div>
       </div>
     </section>

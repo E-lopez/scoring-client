@@ -5,12 +5,16 @@ import { Link, useLocation } from "react-router-dom";
 import MenuComponent from "../menuComponent/MenuComponent";
 
 import img from '@assets/logo_1.png';
+import WhatsAppTemplates from "@/constants/WhatsAppTemplates";
 
 const MainBar = () => {
   const [ showMenu, setShowMenu ] = useState(false);
   const targetRef: any = useRef();
   const { scrollTop, scrollDir } = useScroll();
   let location = useLocation();
+
+  const number = WhatsAppTemplates.get('MAIN_NUMBER');
+  const message = WhatsAppTemplates.get('MAIN_MESSAGE');
 
   const toggleMenu = () => {
     setShowMenu((prevState: boolean) => !prevState);
@@ -39,19 +43,24 @@ const MainBar = () => {
           </div>
 
           <div className="main-bar__user-buttons u-resp u-lg u-xl u-xxl">
-            <Link 
-              to='guide' 
+            <a 
+              aria-label="Chat on WhatsApp"
+              href={`https://wa.me/${number}?text=${message}`}
               className={`main-bar__cta-button ${location.pathname !== '/' && 'main-bar__cta-button--hidden'}`}
             >
               Comienza!
-            </Link>
+            </a>
           </div>          
 
           <div className="main-bar__responsive-buttons u-resp u-xxs u-xs u-md">
             {location.pathname === '/' && 
-              <Link to='/guide' className="main-bar__cta-button">
+              <a 
+                aria-label="Chat on WhatsApp"
+                href={`https://wa.me/${number}?text=${message}`}
+                className="main-bar__cta-button"
+              >
                 Comienza!
-              </Link>
+              </a>
             }
             <button onClick={toggleMenu} className="main-bar__hamburguer-button">
               <i className='bi-list'></i>

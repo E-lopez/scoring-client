@@ -35,17 +35,6 @@
     width: 100%;
   }
 
-}
-
-.heading-corporate {
-  position: fixed;
-  top: 10rem;
-  margin: 0 auto;
-  text-align: center;
-  height: auto;
-}
-
-.corporate-content {
   &__faq {
     margin-bottom: 2rem;
 
@@ -72,8 +61,16 @@
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     }
   }
+
 }
 
+.heading-corporate {
+  position: fixed;
+  top: 10rem;
+  margin: 0 auto;
+  text-align: center;
+  height: auto;
+}
 
 // Media Queries
 @media (min-width: 768px) {

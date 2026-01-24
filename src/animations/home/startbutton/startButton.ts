@@ -1,5 +1,3 @@
-import { randomColor } from "../../helpers/functions/colorFunctions";
-
 export const startButton = (...args: any): void => {
   const [ targetRef, scrollDir, scrolledProp, query ] = args;
   const button = targetRef.current;
@@ -17,17 +15,14 @@ export const startButton = (...args: any): void => {
     button.style.gap = '1rem';
     button.style.width = '23rem';
     button.style.transform = 'translate(-50%, 50%)';
-    button.style.backgroundColor = '#fbe74e';
-
     button.style.transition = 'all .5s ease-out allow-discrete';
   } 
   if(scrolledProp > 0.003 && !scrollDir) {
     paragraph.style.fontSize = '0';
     paragraph.style.margin = '0';
-    paragraph.style.transition = 'all .5s';
+    paragraph.style.transition = 'all .15s';
 
     button.style.top = buttonTop;
-    button.style.backgroundColor = randomColor('button');
     button.style.color = '#000';
     button.style.gap = '0';
     button.style.width = '10rem';

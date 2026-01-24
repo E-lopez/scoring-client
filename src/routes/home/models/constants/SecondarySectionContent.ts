@@ -1,13 +1,13 @@
 export const cardsContent = {
   leftCol: [
     {
-      content: 'Sin trampas. No hay cobros, condiciones o cláusulas ocultas.',
+      content: '¡Para pagar la matrícula! XD',
       icon: 'bi-brightness-high-fill',
       pill: 'Honesto',
       height: '55%',
     },
     {
-      content: 'Nos ajustamos a tu realidad, no al revés.',
+      content: 'Para pagar la planilla... =|',
       icon: 'bi-hearts',
       pill: 'Flexible',
       height: '45%',
@@ -15,13 +15,13 @@ export const cardsContent = {
   ],
   rightCol: [
     {
-      content: 'Medimos tu honestidad, no tu pasado.',
+      content: 'Para matar culebras tóxicas :0',
       icon: 'bi-bag-heart-fill',
       pill: 'Humano',
       height: '40%',
     },
     {
-      content: 'Hacemos lo que prometemos. Todo el control lo tienes tú.',
+      content: 'O porque los pagos a veces se demoran :(...',
       icon: 'bi-file-lock-fill',
       pill: 'Seguro',
       height: '60%',

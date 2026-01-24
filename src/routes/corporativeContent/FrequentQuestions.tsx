@@ -1,9 +1,12 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import faqs from "./models/faqs";
+import WhatsAppTemplates from "@/constants/WhatsAppTemplates";
 
 const FrequentQuestions = () => {  
   const [activeCard, setActiveCard] = useState<string | null>(null);
+
+  const number = WhatsAppTemplates.get('MAIN_NUMBER');
+  const message = WhatsAppTemplates.get('MAIN_MESSAGE');
 
   return(
      <div className="corporate-content corporate-content--yellow">
@@ -18,7 +21,7 @@ const FrequentQuestions = () => {
         {faqs.map((item, index) => (
           <div className="corporate-content__faq" key={item.title+index}>
             <button 
-              className="corporate-content__faq-title heading-secondary"
+              className="corporate-content__faq-title heading-secondary u-left-text"
               onClick={() => setActiveCard(item.title+index)}
             >
               {item.title}
@@ -34,12 +37,12 @@ const FrequentQuestions = () => {
       </div>
 
       <div className="base-button-wrap">
-        <Link 
+        <a 
           className="base-button base-button__button base-button__button--green u-mt-30 u-mb-30" 
-          to="/survey"
+          href={`https://wa.me/${number}?text=${message}`}
         >
           <p className="label">¡Empieza aquí!</p>
-        </Link>
+        </a>
       </div>
     </div>
   )

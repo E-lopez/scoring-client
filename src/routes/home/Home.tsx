@@ -3,16 +3,12 @@ import Heading from "./components/Heading";
 import SecondSection from "./components/SecondSection";
 import ThirdSection from "./components/ThirdSection";
 import StartButton from "./components/StartButton";
-import { useEffect } from "react";
 import useScrollToTop from "@/hooks/domEvents/useScrollToTop";
 
 
 const Home = () => {  
+  useScrollToTop();
 
-  useEffect(() => {
-    useScrollToTop();
-  }, []);
-  
   return(
     <div className="home-container">
       <Heading />

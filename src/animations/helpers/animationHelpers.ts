@@ -7,8 +7,8 @@ export const animateCards = (cards: any[], scrollDir: any, iter = 0
 
   const card = cards[iter];  
   const randomizedDuration = getRandomInt(1, 3)
-  card.style.transform = !scrollDir ? 'translateY(0%)' : 'translateY(200%)';
-  card.style.opacity = !scrollDir ? 1 : 0;
+  card.style.transform = scrollDir ? 'translateY(200%)' : 'translateY(0%)';
+  card.style.opacity = scrollDir ? 0 : 1;
   card.style.backgroundColor = randomColor();
   card.style.transition = `all ${randomizedDuration}s`;   
   iter += 1;
